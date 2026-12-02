@@ -10,19 +10,19 @@ const MESSAGES: Record<Exclude<AccessRequestState["status"], "idle">, { tone: "i
   },
   "no-match": {
     tone: "error",
-    text: "We couldn't find that name on the chapter roster. Check the spelling and use your full first and last name, or contact the VP of Membership.",
+    text: "We couldn't find that name on the chapter roster. Check the spelling and use your full first and last name, or contact the Technology Committee.",
   },
   blocked: {
     tone: "error",
-    text: "This account doesn't have portal access. If that's a mistake, contact the VP of Membership.",
+    text: "This account doesn't have portal access. If that's a mistake, contact the Technology Committee.",
   },
   full: {
     tone: "error",
-    text: "There are a lot of requests waiting right now. Please contact the VP of Membership.",
+    text: "There are a lot of requests waiting right now. Please contact the Technology Committee.",
   },
   limit: {
     tone: "error",
-    text: "That's a few tries in a row. Wait a bit, or contact the VP of Membership.",
+    text: "That's a few tries in a row. Wait a bit, or contact the Technology Committee.",
   },
   error: {
     tone: "error",

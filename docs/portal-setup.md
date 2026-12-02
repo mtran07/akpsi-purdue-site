@@ -82,7 +82,7 @@ Access requests use the names on this tab:
 major, phone, personal email, LinkedIn and Show on website. Name, Position and Purdue
 Email stay officer-only. The portal finds their row by the email they sign in with
 (Purdue or Personal Email column), then by name; if two rows could match, it asks them
-to contact the VP of Membership instead of guessing. Missing columns are added to the
+to contact the Technology Committee instead of guessing. Missing columns are added to the
 tab automatically.
 
 **Excusal requests** (portal): set the script property `SECRETARY_EMAIL`. A request is

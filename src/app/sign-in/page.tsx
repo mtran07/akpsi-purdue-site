@@ -70,7 +70,7 @@ export default function SignInPage(props: PageProps<"/sign-in">) {
               </Suspense>
             </div>
             <p className="mt-6 text-center text-xs text-white/60">
-              New brother or can&apos;t get in? Sign in anyway and request access, or ask the VP of Membership.
+              New brother or can&apos;t get in? Sign in anyway and request access, or ask the Technology Committee.
             </p>
           </div>
         </div>

@@ -42,7 +42,7 @@ export function ProfileForm({ profile }: { profile: Brother & { show: boolean } 
           {[profile.position, profile.email].filter(Boolean).join(" · ") || "Active brother"}
         </p>
         <p className="mt-2 text-xs text-muted">
-          Name, position and Purdue email are managed by the officers. Ask the VP of Membership to change them.
+          Name, position and Purdue email are managed by the officers. Ask the Technology Committee to change them.
         </p>
       </div>
 

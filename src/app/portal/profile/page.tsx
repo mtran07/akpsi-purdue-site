@@ -45,7 +45,7 @@ async function Profile() {
   if (!result.found) {
     return (
       <p className="max-w-2xl rounded-xl border border-line bg-white p-6 text-muted">
-        We couldn&apos;t find you on the chapter roster. Ask the VP of Membership to add you (or to add the email
+        We couldn&apos;t find you on the chapter roster. Ask the Technology Committee to add you (or to add the email
         you sign in with), then come back here.
       </p>
     );
