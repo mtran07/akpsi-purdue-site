@@ -53,6 +53,7 @@ export type Brother = {
   pledgeClass?: string;
   gradYear?: string;
   major?: string;
+  minor?: string;
   position?: string;
   linkedin?: string;
   email?: string;

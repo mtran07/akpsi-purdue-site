@@ -16,12 +16,13 @@ export async function getPublicRoster(): Promise<Brother[] | null> {
     const brothers = await fetchPublicRoster();
     cacheLife("hours");
     // Belt and braces: never let contact fields onto a public page.
-    return brothers.map(({ id, name, pledgeClass, gradYear, major, position, linkedin }) => ({
+    return brothers.map(({ id, name, pledgeClass, gradYear, major, minor, position, linkedin }) => ({
       id,
       name,
       pledgeClass,
       gradYear,
       major,
+      minor,
       position,
       linkedin,
     }));

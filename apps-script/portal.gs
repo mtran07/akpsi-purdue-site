@@ -214,6 +214,7 @@ var EDITABLE_FIELDS = {
   pledgeClass: 'Pledge Class',
   gradYear: 'Class Year',
   major: 'Major',
+  minor: 'Minor',
   linkedin: 'LinkedIn',
   personalEmail: 'Personal Email',
   phone: 'Phone',
@@ -287,6 +288,7 @@ function validateProfile_(input) {
   var text = function (key, max) { if (key in input) values[key] = clean_(input[key], max); };
   text('pledgeClass', 40);
   text('major', 80);
+  text('minor', 80);
   if ('gradYear' in input) {
     var year = clean_(input.gradYear, 10);
     if (year && !/^20[2-3]\d$/.test(year)) return { error: 'Class year should look like 2028.' };
@@ -1177,6 +1179,7 @@ var BROTHER_FIELDS = {
   pledgeClass: ['pledgeclass', 'pledge', 'pc'],
   gradYear: ['classyear', 'gradyear', 'graduationyear', 'graduation', 'year'],
   major: ['major', 'majors'],
+  minor: ['minor', 'minors'],
   position: ['position', 'role', 'office', 'title'],
   linkedin: ['linkedin', 'linkedinurl', 'linkedinprofile'],
   email: ['purdueemail', 'email', 'emailaddress', 'schoolemail'],
@@ -1184,7 +1187,7 @@ var BROTHER_FIELDS = {
   phone: ['phone', 'phonenumber', 'cell', 'mobile'],
   show: ['showonwebsite', 'public', 'showpublicly', 'website']
 };
-var PUBLIC_BROTHER_FIELDS = ['pledgeClass', 'gradYear', 'major', 'position'];
+var PUBLIC_BROTHER_FIELDS = ['pledgeClass', 'gradYear', 'major', 'minor', 'position'];
 
 /**
  * Brothers from the Roster tab, in sheet order. withContact=false is the

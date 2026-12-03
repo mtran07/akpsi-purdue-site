@@ -8,7 +8,6 @@ import { signInWithGoogle } from "@/app/portal/actions";
 import { getViewer } from "@/lib/dal";
 import { isPortalConfigured } from "@/lib/portal-data";
 import chapterPhoto from "../../../public/images/chapter/pi-omega-chapter.jpg";
-import site from "@/data/site.json";
 import crest from "../../../public/images/crest.png";
 
 export const metadata: Metadata = {
