@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { pledgeClassLabel } from "@/lib/pledge-class";
 import type { Brother } from "@/lib/portal-types";
 
 // Active brothers, used on the public Members page (no contact info) and in
@@ -28,14 +29,14 @@ export function BrotherRoster({ brothers, withContact = false }: { brothers: Bro
 
   // Pledge classes in the order they first appear in the sheet.
   const classes = useMemo(
-    () => [...new Set(brothers.map((b) => b.pledgeClass || UNASSIGNED))],
+    () => [...new Set(brothers.map((b) => pledgeClassLabel(b.pledgeClass) || UNASSIGNED))],
     [brothers],
   );
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return brothers.filter((b) => {
-      if (pledgeClass && (b.pledgeClass || UNASSIGNED) !== pledgeClass) return false;
+      if (pledgeClass && (pledgeClassLabel(b.pledgeClass) || UNASSIGNED) !== pledgeClass) return false;
       if (!q) return true;
       return [b.name, b.major, b.position, b.pledgeClass, withContact ? b.email : "", withContact ? b.personalEmail : ""]
         .filter(Boolean)
@@ -49,7 +50,7 @@ export function BrotherRoster({ brothers, withContact = false }: { brothers: Bro
       return [{ title: "", items: [...visible].sort((a, b) => yearNumber(a) - yearNumber(b) || a.name.localeCompare(b.name)) }];
     }
     return classes
-      .map((title) => ({ title, items: visible.filter((b) => (b.pledgeClass || UNASSIGNED) === title) }))
+      .map((title) => ({ title, items: visible.filter((b) => (pledgeClassLabel(b.pledgeClass) || UNASSIGNED) === title) }))
       .filter((g) => g.items.length > 0);
   }, [visible, classes, sort]);
 
@@ -137,7 +138,7 @@ export function BrotherRoster({ brothers, withContact = false }: { brothers: Bro
 }
 
 function BrotherCard({ brother: b, withContact, showClass }: { brother: Brother; withContact: boolean; showClass: boolean }) {
-  const meta = [showClass ? b.pledgeClass : "", classOf(b.gradYear)].filter(Boolean).join(" · ");
+  const meta = [showClass ? pledgeClassLabel(b.pledgeClass) : "", classOf(b.gradYear)].filter(Boolean).join(" · ");
   const initials = b.name
     .split(/\s+/)
     .map((p) => p[0])

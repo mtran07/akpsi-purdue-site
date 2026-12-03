@@ -4,7 +4,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageHeader, Section } from "@/components/page-header";
 import { ProfileForm } from "@/components/portal/profile-form";
-import { getMyProfile } from "@/lib/dal";
+import { getBrothersForMember, getMyProfile } from "@/lib/dal";
+import { pledgeClassLabel } from "@/lib/pledge-class";
 import { isPortalConfigured } from "@/lib/portal-data";
 
 export const metadata: Metadata = { title: "My Profile" };
@@ -50,5 +51,8 @@ async function Profile() {
       </p>
     );
   }
-  return <ProfileForm profile={result.profile} />;
+  // Existing classes as suggestions, so new entries match ("Beta Eta", not "beta eta class").
+  const brothers = await getBrothersForMember().catch(() => []);
+  const classes = [...new Set(brothers.map((b) => pledgeClassLabel(b.pledgeClass)).filter(Boolean))];
+  return <ProfileForm profile={result.profile} pledgeClasses={classes} />;
 }
