@@ -4,6 +4,7 @@ import { signIn, signOut } from "@/auth";
 import { getViewer } from "@/lib/dal";
 import { fetchAlumni, requestAccess, saveMyProfile, sendExcusal } from "@/lib/portal-data";
 import type { Alumnus } from "@/lib/portal-types";
+import { pledgeClassLabel } from "@/lib/pledge-class";
 
 export async function signInWithGoogle(formData?: FormData) {
   // Only ever return to a portal page (never an outside URL).
@@ -196,6 +197,8 @@ export async function saveProfile(_previous: ProfileState, formData: FormData): 
     const value = formData.get(field);
     if (typeof value === "string") updates[field] = value.slice(0, 200);
   }
+  // Save one standard spelling so the directory doesn't split a class in two.
+  if (typeof updates.pledgeClass === "string") updates.pledgeClass = pledgeClassLabel(updates.pledgeClass);
 
   try {
     const result = await saveMyProfile(viewer.email, viewer.name, updates);

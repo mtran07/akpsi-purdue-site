@@ -23,7 +23,13 @@ function Field({
   );
 }
 
-export function ProfileForm({ profile }: { profile: Brother & { show: boolean } }) {
+export function ProfileForm({
+  profile,
+  pledgeClasses = [],
+}: {
+  profile: Brother & { show: boolean };
+  pledgeClasses?: string[];
+}) {
   const [state, formAction, isPending] = useActionState<ProfileState, FormData>(saveProfile, { status: "idle" });
 
   return (
@@ -48,7 +54,20 @@ export function ProfileForm({ profile }: { profile: Brother & { show: boolean } 
 
       <fieldset className="grid gap-5 sm:grid-cols-2">
         <legend className="mb-4 text-xs font-semibold uppercase tracking-widest text-gold">About You</legend>
-        <Field label="Pledge Class" name="pledgeClass" defaultValue={profile.pledgeClass} maxLength={40} placeholder="e.g. Beta Alpha" />
+        <Field
+          label="Pledge Class"
+          name="pledgeClass"
+          defaultValue={profile.pledgeClass}
+          maxLength={40}
+          placeholder="e.g. Beta Eta"
+          list="pledge-classes"
+          autoComplete="off"
+        />
+        <datalist id="pledge-classes">
+          {pledgeClasses.map((c) => (
+            <option key={c} value={c} />
+          ))}
+        </datalist>
         <Field
           label="Class Year"
           name="gradYear"
