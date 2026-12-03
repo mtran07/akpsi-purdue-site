@@ -88,15 +88,10 @@ export function ProfileForm({ profile }: { profile: Brother & { show: boolean } 
         </div>
       </fieldset>
 
-      <label className="flex items-start gap-3">
-        <input type="checkbox" name="show" defaultChecked={profile.show} className="mt-1 h-4 w-4 accent-navy" />
-        <span className="text-sm text-ink">
-          Show me on the public roster
-          <span className="block text-muted">
-            Name, pledge class, class year, major and LinkedIn only. Your phone and emails are never public.
-          </span>
-        </span>
-      </label>
+      <p className="text-sm text-muted">
+        Your name, pledge class, class year, major and LinkedIn appear on the public Members page with every
+        other active brother. Your phone and emails are never public.
+      </p>
 
       <div className="flex flex-wrap items-center gap-4">
         <button
