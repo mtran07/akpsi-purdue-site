@@ -78,9 +78,22 @@ export function ProfileForm({
           placeholder="2028"
           title="A year like 2028"
         />
-        <div className="sm:col-span-2">
-          <Field label="Major" name="major" defaultValue={profile.major} maxLength={80} placeholder="e.g. Finance, minor in Economics" />
-        </div>
+        <Field
+          label="Major"
+          name="major"
+          defaultValue={profile.major}
+          maxLength={80}
+          placeholder="e.g. Finance"
+          hint="Double major? Separate with a comma."
+        />
+        <Field
+          label="Minor"
+          name="minor"
+          defaultValue={profile.minor}
+          maxLength={80}
+          placeholder="e.g. Economics"
+          hint="Leave blank if none. Separate more than one with a comma."
+        />
       </fieldset>
 
       <fieldset className="grid gap-5 sm:grid-cols-2">

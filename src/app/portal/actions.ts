@@ -186,7 +186,7 @@ export async function requestPortalAccess(
 
 export type ProfileState = { status: "idle" | "saved" | "error"; message?: string };
 
-const PROFILE_FIELDS = ["pledgeClass", "gradYear", "major", "linkedin", "personalEmail", "phone"] as const;
+const PROFILE_FIELDS = ["pledgeClass", "gradYear", "major", "minor", "linkedin", "personalEmail", "phone"] as const;
 
 export async function saveProfile(_previous: ProfileState, formData: FormData): Promise<ProfileState> {
   const viewer = await getViewer();

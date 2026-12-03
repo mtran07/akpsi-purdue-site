@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { pledgeClassLabel } from "@/lib/pledge-class";
+import { studies } from "@/lib/studies";
 import type { Brother } from "@/lib/portal-types";
 
 // Active brothers, used on the public Members page (no contact info) and in
@@ -24,6 +25,20 @@ function yearNumber(b: Brother) {
 export function BrotherRoster({ brothers, withContact = false }: { brothers: Brother[]; withContact?: boolean }) {
   const [query, setQuery] = useState("");
   const [pledgeClass, setPledgeClass] = useState("");
+  const [major, setMajor] = useState("");
+  const [minor, setMinor] = useState("");
+
+  // Each brother's majors and minors as clean lists (see lib/studies.ts).
+  const study = useMemo(() => new Map(brothers.map((b) => [b.id, studies(b.major, b.minor)])), [brothers]);
+  // Filter options, most common first.
+  const options = useMemo(() => {
+    const count = (pick: "majors" | "minors") => {
+      const n = new Map<string, number>();
+      for (const s of study.values()) for (const x of s[pick]) n.set(x, (n.get(x) ?? 0) + 1);
+      return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    };
+    return { majors: count("majors"), minors: count("minors") };
+  }, [study]);
   const [sort, setSort] = useState<Sort>("pledge");
   const [copied, setCopied] = useState(false);
 
@@ -37,12 +52,15 @@ export function BrotherRoster({ brothers, withContact = false }: { brothers: Bro
     const q = query.trim().toLowerCase();
     return brothers.filter((b) => {
       if (pledgeClass && (pledgeClassLabel(b.pledgeClass) || UNASSIGNED) !== pledgeClass) return false;
+      const s = study.get(b.id);
+      if (major && !s?.majors.includes(major)) return false;
+      if (minor && !s?.minors.includes(minor)) return false;
       if (!q) return true;
-      return [b.name, b.major, b.position, b.pledgeClass, withContact ? b.email : "", withContact ? b.personalEmail : ""]
+      return [b.name, ...(s?.majors ?? []), ...(s?.minors ?? []), b.position, b.pledgeClass, withContact ? b.email : "", withContact ? b.personalEmail : ""]
         .filter(Boolean)
         .some((v) => v!.toLowerCase().includes(q));
     });
-  }, [brothers, query, pledgeClass, withContact]);
+  }, [brothers, query, pledgeClass, major, minor, study, withContact]);
 
   const groups = useMemo(() => {
     if (sort === "name") return [{ title: "", items: [...visible].sort((a, b) => a.name.localeCompare(b.name)) }];
@@ -74,7 +92,7 @@ export function BrotherRoster({ brothers, withContact = false }: { brothers: Bro
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={withContact ? "Search name, major or email" : "Search name or major"}
+          placeholder={withContact ? "Search name, major, minor or email" : "Search name, major or minor"}
           aria-label="Search Brothers"
           className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-ink focus:border-navy focus:outline-none"
         />
@@ -104,6 +122,55 @@ export function BrotherRoster({ brothers, withContact = false }: { brothers: Bro
           </select>
         </div>
       </div>
+
+      {(options.majors.length > 0 || options.minors.length > 0) && (
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          {options.majors.length > 0 && (
+            <select
+              value={major}
+              onChange={(e) => setMajor(e.target.value)}
+              aria-label="Major"
+              className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-sm text-ink sm:max-w-xs sm:flex-none"
+            >
+              <option value="">All majors</option>
+              {options.majors.map(([m, n]) => (
+                <option key={m} value={m}>
+                  {m} ({n})
+                </option>
+              ))}
+            </select>
+          )}
+          {options.minors.length > 0 && (
+            <select
+              value={minor}
+              onChange={(e) => setMinor(e.target.value)}
+              aria-label="Minor"
+              className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-sm text-ink sm:max-w-xs sm:flex-none"
+            >
+              <option value="">All minors</option>
+              {options.minors.map(([m, n]) => (
+                <option key={m} value={m}>
+                  {m} ({n})
+                </option>
+              ))}
+            </select>
+          )}
+          {(major || minor || pledgeClass || query) && (
+            <button
+              type="button"
+              onClick={() => {
+                setMajor("");
+                setMinor("");
+                setPledgeClass("");
+                setQuery("");
+              }}
+              className="text-sm font-medium text-navy underline underline-offset-4"
+            >
+              Clear Filters
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
         <p aria-live="polite">
@@ -139,6 +206,7 @@ export function BrotherRoster({ brothers, withContact = false }: { brothers: Bro
 
 function BrotherCard({ brother: b, withContact, showClass }: { brother: Brother; withContact: boolean; showClass: boolean }) {
   const meta = [showClass ? pledgeClassLabel(b.pledgeClass) : "", classOf(b.gradYear)].filter(Boolean).join(" · ");
+  const s = studies(b.major, b.minor);
   const initials = b.name
     .split(/\s+/)
     .map((p) => p[0])
@@ -158,7 +226,8 @@ function BrotherCard({ brother: b, withContact, showClass }: { brother: Brother;
         <p className="font-semibold text-ink">{b.name}</p>
         {b.position && <p className="text-sm font-medium text-navy">{b.position}</p>}
         {meta && <p className="text-sm text-muted">{meta}</p>}
-        {b.major && <p className="text-sm text-muted">{b.major}</p>}
+        {s.majors.length > 0 && <p className="text-sm text-muted">{s.majors.join(" · ")}</p>}
+        {s.minors.length > 0 && <p className="text-sm text-muted">Minor: {s.minors.join(" · ")}</p>}
 
         {(b.linkedin || (withContact && (b.email || b.personalEmail || b.phone))) && (
           <ul className="mt-2 space-y-0.5 text-sm">
