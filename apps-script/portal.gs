@@ -310,7 +310,6 @@ function validateProfile_(input) {
     if (phone && phone.replace(/\D/g, '').length < 10) return { error: 'Phone numbers need at least 10 digits.' };
     values.phone = phone;
   }
-  if ('show' in input) values.show = input.show === true || input.show === 'true' || input.show === 'Yes' ? 'Yes' : 'No';
   return { values: values };
 }
 
@@ -1189,8 +1188,8 @@ var PUBLIC_BROTHER_FIELDS = ['pledgeClass', 'gradYear', 'major', 'position'];
 
 /**
  * Brothers from the Roster tab, in sheet order. withContact=false is the
- * public roster: no emails or phone, and anyone marked "No" under
- * Show on website is left out.
+ * public roster: every brother, without emails or phone. (The old "Show on
+ * website" opt-out column is ignored; the chapter lists all active brothers.)
  */
 function readBrothers_(table, withContact) {
   var cols = {};
@@ -1207,7 +1206,6 @@ function readBrothers_(table, withContact) {
     };
     var name = get('name');
     if (!name) return;
-    if (!withContact && /^(no|n|false|hide|hidden)$/i.test(get('show'))) return;
 
     var record = { id: String(index + 2), name: name };
     PUBLIC_BROTHER_FIELDS.forEach(function (field) {

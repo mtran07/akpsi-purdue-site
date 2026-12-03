@@ -196,7 +196,6 @@ export async function saveProfile(_previous: ProfileState, formData: FormData): 
     const value = formData.get(field);
     if (typeof value === "string") updates[field] = value.slice(0, 200);
   }
-  updates.show = formData.get("show") === "on";
 
   try {
     const result = await saveMyProfile(viewer.email, viewer.name, updates);
